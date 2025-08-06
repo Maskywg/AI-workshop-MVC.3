@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 音樂影片生成工作坊</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* 淺灰色背景 */
+            color: #333;
+        }
+        .container {
+            max-width: 960px; /* 限制內容寬度 */
+        }
+        .step-card {
+            background-color: #ffffff; /* 白色卡片背景 */
+            border-radius: 16px; /* 更圓的圓角 */
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); /* 更明顯的陰影 */
+            padding: 28px;
+            margin-bottom: 32px; /* 增加間距 */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* 內容置中 */
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px); /* 懸停效果 */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .step-icon {
+            font-size: 4.5rem; /* 更大的圖案 */
+            margin-bottom: 16px;
+            line-height: 1; /* 確保圖案不會有額外行高 */
+        }
+        .step-title {
+            font-size: 1.8rem; /* 標題字體更大 */
+            font-weight: 700;
+            color: #6d28d9; /* 深紫色 */
+            margin-bottom: 12px;
+        }
+        .step-description {
+            color: #4b5563; /* 深灰色文字 */
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .link-button {
+            display: inline-block;
+            background-color: #8b5cf6; /* 柔和的紫色按鈕 */
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px; /* 更圓的按鈕 */
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: auto; /* 將按鈕推到底部 */
+        }
+        .link-button:hover {
+            background-color: #7c3aed; /* 深一點的紫色 */
+            transform: translateY(-2px);
+        }
+        ul {
+            list-style-type: none; /* 移除預設列表點 */
+            padding-left: 0;
+            margin-top: 8px;
+            text-align: left; /* 讓列表文字靠左 */
+            width: 100%; /* 讓列表佔滿卡片寬度 */
+        }
+        ul li {
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 25px; /* 為自定義點留空間 */
+        }
+        ul li::before {
+            content: '✨'; /* 可愛的小點點 */
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.9em;
+        }
+        .note-text {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 10px;
+        }
+        .cost-info {
+            background-color: #f3e8ff; /* 淺紫色背景 */
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 16px;
+            text-align: left;
+            width: 100%;
+            color: #5b21b6; /* 深紫色文字 */
+            font-size: 0.95rem;
+        }
+        .cost-info strong {
+            color: #6d28d9; /* 更深的紫色 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="container mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-purple-700 mb-4 rounded-xl p-6 bg-gradient-to-r from-purple-100 to-indigo-100 shadow-lg">
+                ✨ AI 音樂影片生成工作坊 ✨
+            </h1>
+            <p class="text-xl text-gray-700 font-medium">
+                一起動手玩轉 AI，從零開始打造你的專屬音樂影片！
+            </p>
+        </header>
+
+        <!-- 各步驟詳細說明與軟體連結 -->
+        <section>
+            <!-- 步驟一：歌詞創作 -->
+            <div class="step-card">
+                <div class="step-icon">✍️</div>
+                <h3 class="step-title">步驟一：歌詞創作 - ChatGPT</h3>
+                <p class="step-description">
+                    **目標**：利用 AI 快速生成符合主題與風格的歌詞，讓你的歌曲有個好開頭！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 學習如何給 AI 下指令 (prompt)，引導它寫出你想要的歌詞。</li>
+                        <li>✨ 看看不同曲風（流行、R&B、搖滾）或主題（友情、愛情、勵志）的歌詞範例。</li>
+                        <li>✨ 和 AI 多聊聊，不斷修改潤飾，直到歌詞完美符合你的想像。</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：可免費使用，提供基礎功能，但某些模型（如 GPT-4o）有使用次數限制，熱門時段圖片生成可能較慢。</li>
+                        <li>**ChatGPT Plus (付費版)**：每月約 $20 美元，提供更高使用額度、更快回應速度、更多模型選擇及優先使用新功能。</li>
+                        <li>另有團隊版及企業版方案。</li>
+                    </ul>
+                </div>
+                <a href="https://chat.openai.com/" target="_blank" class="link-button">前往 ChatGPT 網站 🚀</a>
+            </div>
+
+            <!-- 步驟二：音樂生成 -->
+            <div class="step-card">
+                <div class="step-icon">🎵</div>
+                <h3 class="step-title">步驟二：音樂生成 - Suno AI</h3>
+                <p class="step-description">
+                    **目標**：把寫好的歌詞變成一首動聽的歌曲，讓你的文字活起來！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 認識 Suno AI 的操作介面，輕鬆上手。</li>
+                        <li>✨ 把 ChatGPT 寫的歌詞丟進去，選個喜歡的風格和節奏。</li>
+                        <li>✨ 讓 Suno AI 自動生成音樂，再微調一下，讓它更完美！</li>
+                        <li>✨ **需要靈感？** 試試這個 AI 音樂提示詞生成器，幫你找到更多風格！</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：每日提供 50 點額度（約可生成 10 首歌），但不可商用。</li>
+                        <li>**專業版 (Pro)**：月費約 $10 美元，提供 2500 點額度，可商用。</li>
+                        <li>**進階版 (Premier)**：月費約 $30 美元，提供 10000 點額度，可商用。</li>
+                    </ul>
+                </div>
+                <a href="https://www.suno.ai/" target="_blank" class="link-button">前往 Suno AI 網站 🎶</a>
+                <a href="https://maskywg.github.io/musicpromp2/AI%E9%9F%B3%E6%A8%82%E6%8F%90%E7%A4%BA%E8%A9%9E%E7%94%9F%E6%88%90%E5%99%A8" target="_blank" class="link-button mt-4">前往 AI 音樂提示詞生成器 💡</a>
+            </div>
+
+            <!-- 步驟三：音樂裁切 -->
+            <div class="step-card">
+                <div class="step-icon">✂️</div>
+                <h3 class="step-title">步驟三：音樂裁切 - Clideo</h3>
+                <p class="step-description">
+                    **目標**：精準裁切音樂片段，讓你的歌曲長度剛剛好，完美配合影片節奏！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 了解 Clideo 音樂裁切工具怎麼用。</li>
+                        <li>✨ 把 Suno AI 做的音樂上傳，設定好起點和終點，剪出你需要的片段。</li>
+                        <li>✨ 預覽一下剪好的音樂，沒問題就下載下來，準備做影片囉！</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：可使用大部分功能，但下載的影片會帶有浮水印。</li>
+                        <li>**付費版**：月費約 $9 美元，或年費約 $72 美元（平均每月 $6 美元），可移除浮水印並享無限儲存空間。</li>
+                    </ul>
+                </div>
+                <a href="https://clideo.com/cut-audio" target="_blank" class="link-button">前往 Clideo 音樂裁切工具 📏</a>
+            </div>
+
+            <!-- 步驟四：影片人物生成 -->
+            <div class="step-card">
+                <div class="step-icon">🧑‍🎨</div>
+                <h3 class="step-title">步驟四：影片人物生成 - TensorArt</h3>
+                <p class="step-description">
+                    **目標**：為你的歌曲創造獨一無二的視覺形象，生成影片中的主角！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 認識 TensorArt 這款 AI 繪圖工具的特性與優勢。</li>
+                        <li>✨ 學習如何用文字描述，讓 AI 畫出符合歌曲意境的人物圖片。</li>
+                        <li>✨ 試試不同的模型和參數，生成更多樣的圖片，挑選最喜歡的！</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：每日提供 **50 點**免費積分，每張圖片花費 1 積分。</li>
+                        <li>**付費版**：有付費方案，例如每月約 $9.90 美元起，提供更多積分和功能。</li>
+                    </ul>
+                </div>
+                <a href="https://tensor.art/" target="_blank" class="link-button">前往 TensorArt 網站 🖼️</a>
+                <p class="note-text">
+                    *註：請確認此連結為您預期的 TensorArt 服務。
+                </p>
+            </div>
+
+            <!-- 步驟五：對嘴動畫生成 -->
+            <div class="step-card">
+                <div class="step-icon">🗣️</div>
+                <h3 class="step-title">步驟五：對嘴動畫生成 - Hedra</h3>
+                <p class="step-description">
+                    **目標**：讓你的圖片人物開口唱歌，與音樂完美同步，就像真的一樣！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 了解 Hedra 平台如何讓靜態圖片動起來，還能精準對嘴。</li>
+                        <li>✨ 把剪好的音樂和 AI 畫的人物圖片上傳到 Hedra。</li>
+                        <li>✨ 生成人物對嘴唱歌的動畫片段，預覽看看效果如何！</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：提供 300 點積分，生成速度可能較慢，通常不可商用。</li>
+                        <li>**付費版**：月費約 $8 美元起。</li>
+                    </ul>
+                </div>
+                <a href="https://www.hedra.com/" target="_blank" class="link-button">前往 Hedra 網站 🎤</a>
+                <p class="note-text">
+                    *註：請確認此連結為您預期的 Hedra 服務。
+                </p>
+            </div>
+
+            <!-- 步驟六：影片剪輯 -->
+            <div class="step-card">
+                <div class="step-icon">🎬</div>
+                <h3 class="step-title">步驟六：影片剪輯 - CapCut 或其他剪輯軟體</h3>
+                <p class="step-description">
+                    **目標**：把所有的素材整合起來，製作出一部完整的、屬於你的音樂影片！
+                    <br>
+                    **小撇步**：
+                    <ul>
+                        <li>✨ 認識 CapCut 或其他剪輯軟體的基礎操作介面。</li>
+                        <li>✨ 把對嘴動畫、額外影片片段、圖片等素材匯入，在時間軸上排好。</li>
+                        <li>✨ 加入剪好的背景音樂，也可以加點音效。</li>
+                        <li>✨ 別忘了加上歌曲字幕、文字標題，再用轉場和濾鏡讓影片更吸睛！</li>
+                        <li>✨ 最後，將你的大作匯出並分享給大家吧！</li>
+                    </ul>
+                </p>
+                <div class="cost-info">
+                    **費用說明**：
+                    <ul>
+                        <li>**免費版**：提供基礎編輯功能，手機、電腦、網頁版皆可使用。免費版影片可能帶有浮水印。</li>
+                        <li>**CapCut Pro (付費版)**：月費約 $9.99 美元 或 年費約 $89.99 美元。提供進階功能、AI 背景移除、4K 匯出、雲端儲存、無浮水印、高級特效濾鏡等。</li>
+                        <li>通常提供 7 天免費試用 Pro 版。</li>
+                    </ul>
+                </div>
+                <a href="https://www.capcut.com/" target="_blank" class="link-button">前往 CapCut 網站 🎥</a>
+                <p class="note-text">
+                    *註：您也可以使用其他您熟悉的影片剪輯軟體，例如剪映、DaVinci Resolve 等。
+                </p>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 mt-12 pb-8">
+            <p>&copy; 2025 AI 音樂影片生成工作坊。一起玩轉 AI 創造力！</p>
+            <p>網頁製作：Masky Wang</p>
+        </footer>
+    </div>
+</body>
+</html>
